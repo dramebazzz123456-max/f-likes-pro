@@ -479,37 +479,4 @@ async def admin_action(
         )
 
     await query.message.reply_text(
-        f"Request #{rid}: {status}"
-    )
-
-    try:
-        await context.bot.send_message(
-            user_id,
-            f"📢 Request #{rid}\n\n{notification}"
-        )
-    except Exception:
-        pass
-
-
-def main():
-    if not TOKEN:
-        raise RuntimeError("BOT_TOKEN is missing!")
-
-    init_db()
-
-    app = Application.builder().token(TOKEN).build()
-
-    app.add_handler(CommandHandler("start", start))
-    app.add_handler(CommandHandler("myid", myid))
-    app.add_handler(CallbackQueryHandler(admin_action))
-    app.add_handler(
-        MessageHandler(filters.TEXT & ~filters.COMMAND, message)
-    )
-
-    print("F LIKES PRO Bot is running...")
-    app.run_polling()
-
-
-if __name__ == "__main__":
-    main()
-    
+        f"Request #{rid}: There was an error committing your 个 changes: A file with the same name n already exists. Please choose a different name and try again.
